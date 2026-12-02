@@ -1,6 +1,6 @@
 #include <Eigen/Dense>
 #include <iostream>
-#include "digit_recognition_core/util.hpp"
+#include "core/util.hpp"
 
 int main() {
 	Eigen::MatrixXd m(2, 2);
