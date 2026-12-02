@@ -1,0 +1,38 @@
+#include "digit_recognition_core/util.hpp"
+
+namespace util {
+
+bool saveMatrixToFile(const char *fileName, const Eigen::MatrixXd &m) {
+	try {
+		FILE *f = freopen(fileName, "w", stdout);
+		std::cout << m.rows() << " " << m.cols() << std::endl;
+		std::cout << m;
+		fclose(f);
+	} catch (const char *msg) {
+		std::cout << msg;
+		return false;
+	}
+	return true;
+}
+
+bool readMatrixFromFile(const char *fileName, Eigen::MatrixXd &m) {
+	try {
+		FILE *f = freopen(fileName, "r", stdin);
+		int r, c;
+		std::cin >> r >> c;
+		Eigen::MatrixXd n(r, c);
+		for (int i = 0; i < r; i++) {
+			for (int j = 0; j < c; j++) {
+				std::cin >> n(i, j);
+			}
+		}
+		m = n;
+		fclose(f);
+	} catch (const char* msg) {
+		std::cout << msg;
+		return false;
+	}
+	return true;
+}
+
+} // namespace util

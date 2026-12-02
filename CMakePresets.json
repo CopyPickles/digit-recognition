@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21 },
+  "configurePresets": [
+    {
+      "name": "mingw-ninja",
+      "displayName": "Native MinGW-w64 (Ninja)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "C:/w64devkit/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/w64devkit/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "C:/w64devkit/bin/ninja.exe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "mingw-ninja",
+      "configurePreset": "mingw-ninja"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "mingw-ninja",
+      "configurePreset": "mingw-ninja",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
