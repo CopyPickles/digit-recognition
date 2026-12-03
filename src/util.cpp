@@ -4,6 +4,14 @@ namespace util {
 
 double ReLU(double a) { return a > 0 ? a : 0; }
 
+void runActivationForMatrix(Eigen::MatrixXd& m, double activate(double)) {
+	for(int i = 0; i < m.rows(); i++) {
+		for(int j  = 0; j < m.cols(); j++) {
+			m(i, j) = activate(m(i, j));
+		}
+	}
+}
+
 bool saveMatrixToFile(const char *fileName, const Eigen::MatrixXd &m) {
 	try {
 		FILE *f = freopen(fileName, "w", stdout);
