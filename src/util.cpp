@@ -14,7 +14,7 @@ namespace util {
 	}
 
 	void runActivationForVector(Eigen::VectorXd &v, double activate(double)) {
-		for(int i = 0; i < v.size(); i++) {
+		for (int i = 0; i < v.size(); i++) {
 			v[i] = activate(v[i]);
 		}
 	}
@@ -45,14 +45,24 @@ namespace util {
 
 	Eigen::VectorXd softmax(Eigen::VectorXd v) {
 		double area = 0;
-		for(int i = 0; i < v.size(); i++) {
+		for (int i = 0; i < v.size(); i++) {
 			area += exp(v(i));
 		}
 		Eigen::VectorXd res(v.size());
-		for(int i = 0; i < v.size(); i++) {
-			res(i) = exp(v(i))/area;
+		for (int i = 0; i < v.size(); i++) {
+			res(i) = exp(v(i)) / area;
 		}
 		return res;
+	}
+
+	double crossEntropy(Eigen::VectorXd y, Eigen::VectorXd Y) {
+		if (y.size() != Y.size())
+			throw("exception: cross entropy: vector size unmatch.");
+		double d = 0;
+		for(int i = 0; i < y.size(); i++) {
+			d -= Y(i) * log2(y(i));
+		}
+		return d;
 	}
 
 } // namespace util

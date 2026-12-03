@@ -17,5 +17,5 @@ namespace util {
 	void readMatrixFromFile(const char *fileName, Eigen::MatrixXd &m);
 
 	Eigen::VectorXd softmax(Eigen::VectorXd v);
-
+	double crossEntropy(Eigen::VectorXd y, Eigen::VectorXd Y) ;
 } // namespace util
