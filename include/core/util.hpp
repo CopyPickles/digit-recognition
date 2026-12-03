@@ -1,18 +1,19 @@
 #pragma once
 
 #include <Eigen/Dense>
+#include <fstream>
 #include <iostream>
 #include <stdio.h>
-#include <fstream>
 
 namespace util {
 
 	double ReLU(double a);
+	double LReLU(double a);
 
-	void runActivationForMatrix(Eigen::MatrixXd& m, double activate(double)) ;
+	void runActivationForMatrix(Eigen::MatrixXd &m, double activate(double));
+	void runActivationForVector(Eigen::VectorXd &, double activate(double));
 
-	void saveMatrixToFile(const char* fileName, const Eigen::MatrixXd& m) ;
+	void saveMatrixToFile(const char *fileName, const Eigen::MatrixXd &m);
+	void readMatrixFromFile(const char *fileName, Eigen::MatrixXd &m);
 
-	void readMatrixFromFile(const char* fileName, Eigen::MatrixXd& m) ;
-	
-} // namespace matrix
+} // namespace util
