@@ -3,6 +3,7 @@
 #include <Eigen/Dense>
 #include <iostream>
 #include <stdio.h>
+#include <fstream>
 
 namespace util {
 
@@ -10,8 +11,8 @@ namespace util {
 
 	void runActivationForMatrix(Eigen::MatrixXd& m, double activate(double)) ;
 
-	bool saveMatrixToFile(const char* fileName, const Eigen::MatrixXd& m) ;
+	void saveMatrixToFile(const char* fileName, const Eigen::MatrixXd& m) ;
 
-	bool readMatrixFromFile(const char* fileName, Eigen::MatrixXd& m) ;
+	void readMatrixFromFile(const char* fileName, Eigen::MatrixXd& m) ;
 	
 } // namespace matrix
