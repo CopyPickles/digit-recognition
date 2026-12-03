@@ -15,14 +15,20 @@ namespace model {
 
 	// initialize by random numbers(only when calling with `Model(true)`)
 	void Model::random() {
-		w1 = Eigen::MatrixXd::Random(16, 32);
-		w2 = Eigen::MatrixXd::Random(32, 32);
-		w3 = Eigen::MatrixXd::Random(32, 10);
+		w1 = Eigen::MatrixXd::Random(32*32, 16*16);
+		w2 = Eigen::MatrixXd::Random(32*32, 32*32);
+		w3 = Eigen::MatrixXd::Random(10, 32*32);
 	}
 
 	// runs the network and give prediction
-	Eigen::Vector<double, 10> Model::predict(Eigen::Vector<double, 16 * 16>) {
+	Eigen::Vector<double, 10> Model::predict(Eigen::Vector<double, 16 * 16> in) {
 		Eigen::VectorXd t;
+		t = w1*in;
+		util::runActivationForVector(t, util::LReLU);
+		t = w2 * t;
+		util::runActivationForVector(t, util::LReLU);
+		t = w3 * t;
+		util::runActivationForVector(t, util::LReLU);
 		return t;
 	}
 
