@@ -43,4 +43,16 @@ namespace util {
 		}
 	}
 
+	Eigen::VectorXd softmax(Eigen::VectorXd v) {
+		double area = 0;
+		for(int i = 0; i < v.size(); i++) {
+			area += exp(v(i));
+		}
+		Eigen::VectorXd res(v.size());
+		for(int i = 0; i < v.size(); i++) {
+			res(i) = exp(v(i))/area;
+		}
+		return res;
+	}
+
 } // namespace util

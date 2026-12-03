@@ -16,4 +16,6 @@ namespace util {
 	void saveMatrixToFile(const char *fileName, const Eigen::MatrixXd &m);
 	void readMatrixFromFile(const char *fileName, Eigen::MatrixXd &m);
 
+	Eigen::VectorXd softmax(Eigen::VectorXd v);
+
 } // namespace util
