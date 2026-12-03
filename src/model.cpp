@@ -4,13 +4,19 @@
 namespace model {
 
 	// initialize by reading stored weights
-	void Model::loadWeights() {
-		util::readMatrixFromFile("weights/w1.txt", w1);
-		util::readMatrixFromFile("weights/w2.txt", w2);
-		util::readMatrixFromFile("weights/w3.txt", w3);
-		util::readMatrixFromFile("weights/b1.txt", b1);
-		util::readMatrixFromFile("weights/b2.txt", b2);
-		util::readMatrixFromFile("weights/b3.txt", b3);
+	bool Model::loadWeights() {
+		try {
+			util::readMatrixFromFile("weights/w1.txt", w1);
+			util::readMatrixFromFile("weights/w2.txt", w2);
+			util::readMatrixFromFile("weights/w3.txt", w3);
+			util::readMatrixFromFile("weights/b1.txt", b1);
+			util::readMatrixFromFile("weights/b2.txt", b2);
+			util::readMatrixFromFile("weights/b3.txt", b3);
+		} catch (const char* msg) {
+			std::cout << msg;
+			return false;
+		}
+		return true;
 	}
 
 	// initialize by random numbers(only when calling with `Model(true)`)

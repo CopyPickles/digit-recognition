@@ -9,8 +9,8 @@ namespace model {
 
 	public:
 		void random();
-		void loadWeights();
-		Eigen::Vector<double, 10> predict(Eigen::Vector<double, 16 * 16> in);
+		bool loadWeights();
 		bool saveWeights();
+		Eigen::Vector<double, 10> predict(Eigen::Vector<double, 16 * 16> in);
 	};
 } // namespace model
