@@ -27,7 +27,8 @@ target_link_libraries(digit_recognition PRIVATE digit_recognition_core)
 target_include_directories(digit_recognition PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
 
 # Tests (assertion based, no external framework).
-# enable_testing()
-# add_executable(calc_tests tests/test_calculator.cpp)
-# target_link_libraries(calc_tests PRIVATE calc_core)
-# add_test(NAME calc_tests COMMAND calc_tests)
+enable_testing()
+add_executable(tests tests/test.cpp)
+target_link_libraries(tests PRIVATE digit_recognition_core)
+target_include_directories(tests PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
+add_test(NAME DRTest COMMAND tests)
