@@ -2,15 +2,16 @@
 
 #include <Eigen/Dense>
 
-namespace mdoel {
+namespace model {
 
-	class model {
+	class Model {
 		Eigen::MatrixXd w1, w2, w3, b1, b2, b3;
 
 	public:
-		model(std::string met);
+		void random();
+		void load();
 		Eigen::Vector<double, 10> predict(Eigen::Vector<double, 16 * 16>);
 		bool saveWeights();
-	
+		void test();
 	};
-} // namespace mdoel
+} // namespace model
