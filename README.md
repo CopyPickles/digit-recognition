@@ -18,6 +18,6 @@ cmake --build build
 
 # 参数存储
 
-用了一个简单的Util lib，用freopen写入txt文件，txt文件会存储/读取于 `<执行目录>/weights/*.txt`
+实现了一个简单的Util lib，用freopen写入txt文件，txt文件会存储/读取于 `<执行目录>/weights/*.txt`
 
 如果执行目录下没有weights文件夹，会静默返回，权重会丢失，所以请多多注意
