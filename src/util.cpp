@@ -2,6 +2,8 @@
 
 namespace util {
 
+double ReLU(double a) { return a > 0 ? a : 0; }
+
 bool saveMatrixToFile(const char *fileName, const Eigen::MatrixXd &m) {
 	try {
 		FILE *f = freopen(fileName, "w", stdout);
@@ -28,7 +30,7 @@ bool readMatrixFromFile(const char *fileName, Eigen::MatrixXd &m) {
 		}
 		m = n;
 		fclose(f);
-	} catch (const char* msg) {
+	} catch (const char *msg) {
 		std::cout << msg;
 		return false;
 	}

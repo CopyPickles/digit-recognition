@@ -4,8 +4,9 @@
 #include <iostream>
 #include <stdio.h>
 
-namespace util
-{
+namespace util {
+
+	double ReLU(double a);
 
 	bool saveMatrixToFile(const char* fileName, const Eigen::MatrixXd& m) ;
 
