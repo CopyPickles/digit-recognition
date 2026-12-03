@@ -16,6 +16,7 @@ endif()
 # Core calculator library (no I/O, reusable and testable in isolation).
 add_library(digit_recognition_core STATIC
     src/util.cpp
+    src/model.cpp
 )
 target_include_directories(digit_recognition_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_include_directories(digit_recognition_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
