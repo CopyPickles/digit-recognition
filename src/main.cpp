@@ -1,9 +1,13 @@
+#include "core/model.hpp"
+#include "core/util.hpp"
 #include <Eigen/Dense>
 #include <iostream>
-#include "core/util.hpp"
 
 int main() {
-	Eigen::MatrixXd m(2, 2);
-	m << 1, 2, 3, 4;
-	util::saveMatrixToFile("weights/m.txt", m);
+	model::Model mod;
+	mod.random();
+	mod.saveWeights();
+	model::Model modr;
+	modr.loadWeights();
+	modr.test();
 }

@@ -9,7 +9,7 @@ namespace model {
 
 	public:
 		void random();
-		void load();
+		void loadWeights();
 		Eigen::Vector<double, 10> predict(Eigen::Vector<double, 16 * 16>);
 		bool saveWeights();
 		void test();

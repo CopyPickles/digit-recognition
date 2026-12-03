@@ -4,7 +4,7 @@
 namespace model {
 
 	// initialize by reading stored weights
-	void Model::load() {
+	void Model::loadWeights() {
 		util::readMatrixFromFile("weights/w1.txt", w1);
 		util::readMatrixFromFile("weights/w2.txt", w2);
 		util::readMatrixFromFile("weights/w3.txt", w3);
